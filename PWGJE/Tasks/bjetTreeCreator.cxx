@@ -93,19 +93,19 @@ using bjetParamExtra = bjetParamsExtra::iterator;
 
 namespace truthJetInfo
 {
-DECLARE_SOA_COLUMN(MCPJetID, mcpJetID, int32_t);                   //! particle-level jet ID (what fMatchedMCPJetID points to)
-DECLARE_SOA_COLUMN(JetpT, jetpt, float);                           //! jet pT
-DECLARE_SOA_COLUMN(JetEta, jeteta, float);                         //! jet eta
-DECLARE_SOA_COLUMN(JetPhi, jetphi, float);                         //! jet phi
-DECLARE_SOA_COLUMN(JetR, jetR, int16_t);                           //! jet radius
-DECLARE_SOA_COLUMN(JetFlavor, jetFl, int16_t);                     //! jet flavor (0 none, 1 c, 2 b, 3 lf)
-DECLARE_SOA_COLUMN(NTracks, nTracks, int16_t);                     //! number of charged tracks
-DECLARE_SOA_COLUMN(JetEventWeight, jetEventWeight, float);         //! jet event weight for pTHat weighting
-DECLARE_SOA_COLUMN(PtHard, ptHard, float);                         //! generated pT-hat
-DECLARE_SOA_COLUMN(MCVtxZ, mcVtxZ, float);                         //! true vertex z
-DECLARE_SOA_COLUMN(HasSelectedReco, hasSelectedReco, bool);        //! has a reconstructed collision passing event selection
-DECLARE_SOA_COLUMN(RecoOutlier, recoOutlier, bool);                //! a reconstructed collision of this event is flagged as outlier
-DECLARE_SOA_COLUMN(InTrainingSample, inTrainingSample, bool);      //! event is in the selected training sample 
+DECLARE_SOA_COLUMN(MCPJetID, mcpJetID, int32_t);              //! particle-level jet ID (what fMatchedMCPJetID points to)
+DECLARE_SOA_COLUMN(JetpT, jetpt, float);                      //! jet pT
+DECLARE_SOA_COLUMN(JetEta, jeteta, float);                    //! jet eta
+DECLARE_SOA_COLUMN(JetPhi, jetphi, float);                    //! jet phi
+DECLARE_SOA_COLUMN(JetR, jetR, int16_t);                      //! jet radius
+DECLARE_SOA_COLUMN(JetFlavor, jetFl, int16_t);                //! jet flavor (0 none, 1 c, 2 b, 3 lf)
+DECLARE_SOA_COLUMN(NTracks, nTracks, int16_t);                //! number of charged tracks
+DECLARE_SOA_COLUMN(JetEventWeight, jetEventWeight, float);    //! jet event weight for pTHat weighting
+DECLARE_SOA_COLUMN(PtHard, ptHard, float);                    //! generated pT-hat
+DECLARE_SOA_COLUMN(MCVtxZ, mcVtxZ, float);                    //! true vertex z
+DECLARE_SOA_COLUMN(HasSelectedReco, hasSelectedReco, bool);   //! has a reconstructed collision passing event selection
+DECLARE_SOA_COLUMN(RecoOutlier, recoOutlier, bool);           //! a reconstructed collision of this event is flagged as outlier
+DECLARE_SOA_COLUMN(InTrainingSample, inTrainingSample, bool); //! event is in the selected training sample
 } // namespace truthJetInfo
 
 DECLARE_SOA_TABLE(bjetTruthJets, "AOD", "BJETTRUTHJET",
@@ -150,10 +150,10 @@ DECLARE_SOA_COLUMN(TrackTPCNCls, tracktpcncls, float);                 //! The t
 DECLARE_SOA_COLUMN(TrackTPCNCrossedRows, tracktpcncrossedrows, float); //! The track TPC NCrossedRows
 // DECLARE_SOA_COLUMN(TrackTPCNSigmaPi, tracktpcnsigmapi, float);                 //! The track TPC nSigma Pi
 // DECLARE_SOA_COLUMN(TrackTOFNSigmaPi, tracktofnsigmapi, float);                 //! The track TOF nSigma Pi
-DECLARE_SOA_COLUMN(TrackOrigin, trk_origin, int);                      //! The track origin label for GNN track origin predictions
-DECLARE_SOA_COLUMN(TrackVtxIndex, trk_vtx_index, int);                 //! The track vertex index for GNN vertex predictions
-DECLARE_SOA_COLUMN(IsGlobalTrack, isGlobalTrack, bool);                //! passes the global-track selection
-DECLARE_SOA_COLUMN(MCParticleID, mcParticleID, int32_t);               //! ID of the MC particle that made this track, -1 if none
+DECLARE_SOA_COLUMN(TrackOrigin, trk_origin, int);        //! The track origin label for GNN track origin predictions
+DECLARE_SOA_COLUMN(TrackVtxIndex, trk_vtx_index, int);   //! The track vertex index for GNN vertex predictions
+DECLARE_SOA_COLUMN(IsGlobalTrack, isGlobalTrack, bool);  //! passes the global-track selection
+DECLARE_SOA_COLUMN(MCParticleID, mcParticleID, int32_t); //! ID of the MC particle that made this track, -1 if none
 // DECLARE_SOA_COLUMN(DCATrackJet, dcatrackjet, float);                              //! The distance between track and jet, unfortunately it cannot be calculated in O2
 } // namespace trackInfo
 
@@ -357,11 +357,10 @@ struct BJetTreeCreator {
     // Seed the random number generator using current time
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 
-    
     jetRadiiValues = jetRadii;
     jetPtBinsReduction = jetPtBins;
     jetReductionFactorsPt = jetReductionFactors;
-    
+
     eventSelectionBits = jetderiveddatautilities::initialiseEventSelectionBits(eventSelections);
     globalTrackSelection = jetderiveddatautilities::initialiseTrackSelection("globalTracks");
 
@@ -689,7 +688,7 @@ struct BJetTreeCreator {
           if (produceTree) {
             bool isGlobal = jetderiveddatautilities::selectTrack(constituent, globalTrackSelection);
             int32_t mcParticleID = constituent.has_mcParticle() ? constituent.mcParticleId() : -1;
-            bjetTracksExtraTable(/*bjetParamsTable.lastIndex() + 1, */ constituent.phi(), constituent.sign(), trkOrigin, trkVtxIndex, isGlobal, mcParticleID); //+ 
+            bjetTracksExtraTable(/*bjetParamsTable.lastIndex() + 1, */ constituent.phi(), constituent.sign(), trkOrigin, trkVtxIndex, isGlobal, mcParticleID); //+
           }
         }
       }
@@ -1009,7 +1008,6 @@ struct BJetTreeCreator {
   }
   PROCESS_SWITCH(BJetTreeCreator, processMCTruthJets, "truth jet information", false);
 
-  
   using FilteredCollisionMCPOutlier = soa::Filtered<soa::Join<aod::JetMcCollisions, aod::JMcCollisionOutliers>>;
   using RecoCollisionsPerMCP = soa::SmallGroups<soa::Join<aod::JetCollisions, aod::JCollisionPIs, aod::JMcCollisionLbs, aod::JCollisionOutliers>>;
   using MCPJetTableTruth = soa::Filtered<soa::Join<aod::ChargedMCParticleLevelJets, aod::ChargedMCParticleLevelJetConstituents, aod::ChargedMCParticleLevelJetFlavourDef>>;

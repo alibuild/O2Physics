@@ -387,7 +387,7 @@ struct doublephimeson {
                 thnAxisInvMassPhi,      // m(phi1)
                 thnAxisInvMassPhi,      // m(phi2)
                 thnAxisInvMassDeltaPhi, // DeltaM_phi
-                thnAxisPtCorr}); // pT correlation variable
+                thnAxisPtCorr});        // pT correlation variable
 
     histos.add("SEMassDoublePhi", "SEMassDoublePhi", HistType::kTHnSparseF,
                {thnAxisInvMass, // M(phi-phi)
